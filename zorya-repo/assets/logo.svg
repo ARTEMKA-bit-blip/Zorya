@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<rect x="10" y="10" width="236" height="236" rx="54" fill="#1E1329"/>
+<rect x="11.5" y="11.5" width="233" height="233" rx="52.5" fill="none" stroke="#3A2A4E" stroke-width="3"/>
+<path d="M150.22,55.32 A76,76 0 0 1 200.68,105.78" fill="none" stroke="#A27BDD" stroke-width="6" stroke-linecap="round"/>
+<path d="M200.68,150.22 A76,76 0 0 1 150.22,200.68" fill="none" stroke="#A27BDD" stroke-width="6" stroke-linecap="round"/>
+<path d="M105.78,200.68 A76,76 0 0 1 55.32,150.22" fill="none" stroke="#A27BDD" stroke-width="6" stroke-linecap="round"/>
+<path d="M55.32,105.78 A76,76 0 0 1 105.78,55.32" fill="none" stroke="#A27BDD" stroke-width="6" stroke-linecap="round"/>
+<polygon points="128.0,22.0 107.0,107.0 128.0,128.0" fill="#F6EAFF"/>
+<polygon points="128.0,22.0 128.0,128.0 149.0,107.0" fill="#DCBEF7"/>
+<polygon points="228.0,128.0 149.0,107.0 128.0,128.0" fill="#E4CDF9"/>
+<polygon points="228.0,128.0 128.0,128.0 149.0,149.0" fill="#B78DE8"/>
+<polygon points="128.0,234.0 149.0,149.0 128.0,128.0" fill="#C39DEE"/>
+<polygon points="128.0,234.0 128.0,128.0 107.0,149.0" fill="#D5B3F3"/>
+<polygon points="28.0,128.0 107.0,149.0 128.0,128.0" fill="#BE96EA"/>
+<polygon points="28.0,128.0 128.0,128.0 107.0,107.0" fill="#EEDDFC"/>
+</svg>
