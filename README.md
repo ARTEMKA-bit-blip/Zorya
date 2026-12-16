@@ -2,116 +2,114 @@
   <img src="assets/banner.svg" alt="ZORYA" width="100%">
 </p>
 
-<p align="center">Русский | <a href="README.en.md">English</a></p>
+<p align="center">English | <a href="README.ru.md">Русский</a></p>
 
 <p align="center">
   <a href="https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest"><img src="assets/btn-linux.svg" alt="Linux" width="300"></a>
   <a href="https://github.com/ARTEMKA-bit-blip/Zorya/tree/steamos"><img src="assets/btn-steamos.svg" alt="SteamOS" width="300"></a>
 </p>
 
-ZORYA запускает официальный Android-клиент Roblox на Linux. Без эмулятора, контейнера и виртуалки.
+ZORYA runs the official Android Roblox client on Linux. No emulator, no container, no VM.
 
-## Зачем
+## Why
 
-Нормального клиента Roblox под Linux нет.
- Sober - медленый.
- Cordial - баганый и не идиален.
+There's no proper Roblox client for Linux. ZORYA takes the Android version, runs it directly on the system and puts a normal launcher on top. It's mostly built around multiple accounts: profiles, group launch, joining the right server, and keeping memory under control when several windows are open.
 
- ZORYA берёт Android-версию, запускает её прямо в системе и даёт к ней обычный лаунчер. Делал в первую очередь под несколько аккаунтов: профили, запуск группой, вход на нужный сервер и чтобы память не улетала, когда открыто несколько окон.
-
-Проект для тех, кто играет в Roblox на Linux, в основном на KDE Plasma.
+It's for people who play Roblox on Linux, mainly on KDE Plasma.
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="Окно ZORYA 2.3.0" width="880">
+  <img src="assets/screenshot.png" alt="ZORYA 2.3.0 window" width="880">
 </p>
 
-## Что умеет
+The interface is Russian only for now.
 
-### Профили
-У каждого аккаунта свой профиль: свой вход, своя версия Roblox, свои настройки. Отдельно задаётся размер окна, качество графики (от 1 до 10) и режим ресурсов. Лишний профиль можно убрать в архив, данные никуда не денутся, потом его можно вернуть.
+## Features
 
-### Несколько аккаунтов
-Группа профилей запускается одной кнопкой, клиенты стартуют по очереди с паузой 3 секунды. Группу можно кинуть на один сервер или оставить каждому профилю свой адрес. Если памяти может не хватить, лаунчер предупредит.
+### Profiles
+Every account gets its own profile with its own login, Roblox version and settings. Window size, graphics quality (1 to 10) and resource mode are set per profile. You can archive a profile you don't need. Its data stays and you can bring it back later.
 
-### Вход в игру
-Меню Roblox, Place ID, ссылка на игру или на VIP-сервер. Адрес сохраняется в профиле.
+### Multiple accounts
+Launch a group of profiles with one button. Clients start one by one with a 3 second pause. Send the whole group to one server or let each profile keep its own address. If you might run out of memory, the launcher warns you.
 
-### Версии Roblox
-Версия закрепляется за профилем и сама не обновляется. У официальной сборки при импорте проверяется подпись Roblox. Свой APK тоже можно выбрать, но его подпись не проверяется, так что берите только из нормального источника.
+### Joining a game
+Roblox menu, Place ID, a game link or a VIP server link. The address is saved in the profile.
 
-### Ресурсы
-- Баланс: для обычной игры.
-- Производительность: игре больше приоритета на процессор и диск.
-- Экономия памяти: для нескольких окон, память освобождается раньше.
+### Roblox versions
+The version is pinned to the profile and doesn't update by itself. Official builds get their Roblox signature checked on import. You can pick your own APK too, but its signature isn't checked, so only use one you trust.
 
-В Балансе и Производительности активная игра не уходит в swap, пока памяти хватает. В Балансе и Экономии памяти неактивные окна при нехватке ОЗУ постепенно скидывают неиспользуемую память в swap.
+### Resources
+- Balance: normal play.
+- Performance: the game gets more CPU and disk priority.
+- Memory saving: for several windows, memory gets freed earlier.
 
-FPS в фоне: 30 (по умолчанию), 15, без лимита или пауза отрисовки (пока тестовая). В окне игры лимит до 240.
+In Balance and Performance the active game stays out of swap as long as there's enough memory. In Balance and Memory saving, inactive windows slowly push unused memory to swap when RAM gets low.
 
-### Мониторинг
-FPS, плавность и рывки, ОЗУ, swap, процессор, видеопамять (NVIDIA), история последних 100 запусков.
+Background FPS: 30 (default), 15, unlimited, or paused rendering (still experimental). In the game window you can go up to 240.
+
+### Monitoring
+FPS, smoothness and stutters, RAM, swap, CPU, VRAM (NVIDIA), history of the last 100 launches.
 
 ### Discord
-Показывает этап запуска, название и иконку игры, время сессии. По умолчанию выключено. Если сменить аккаунт в Discord, статус вернётся сам. Аккаунт Roblox, сервер и ссылки в Discord не уходят.
+Shows launch stage, game name and icon, session time. Off by default. If you switch Discord accounts, the status comes back on its own. Your Roblox account, server and links are not sent to Discord.
 
-### Установка и данные
-`sudo` не нужен. Каждая версия ставится в свою папку, старая остаётся на месте. В аккаунт заходите в самом Roblox.
+### Install and data
+No `sudo`. Each version goes into its own folder and the old one stays. You log in inside Roblox itself.
 
-## Как это работает
+## How it works
 
-Roblox для Android есть в сборке под x86-64, это тот же тип процессора, что и в обычном ПК. Поэтому код игры выполняется напрямую, а не через эмуляцию. Android-функции, которые нужны игре, даёт слой совместимости из [Cordial](https://github.com/luohoa97/cordial). Файл движка Roblox на диске не меняется.
+Roblox for Android has an x86-64 build, the same CPU type as a regular PC. So the game code runs directly, not through emulation. The Android functions the game needs come from the compatibility layer in [Cordial](https://github.com/luohoa97/cordial). The Roblox engine file on disk isn't modified.
 
-| Из Cordial | Сделано в ZORYA |
+| From Cordial | Made in ZORYA |
 |---|---|
-| Запуск Android-клиента на Linux | Лаунчер и весь интерфейс |
-| Окно, графика, звук, ввод | Профили, группы, запуск по очереди |
-| Вход в аккаунт Roblox | Управление версиями APK |
-| Проверка подписи APK | Режимы ресурсов и лимит FPS в фоне |
-| | Мониторинг и история запусков |
-| | Статус в Discord |
-| | Правки ядра: меню FPS в окне игры, более стабильный вход по ссылке |
+| Running the Android client on Linux | The launcher and the whole UI |
+| Window, graphics, sound, input | Profiles, groups, launching one by one |
+| Roblox account login | APK version management |
+| APK signature check | Resource modes and background FPS limit |
+| | Monitoring and launch history |
+| | Discord status |
+| | Core changes: FPS menu in the game window, more stable joining by link |
 
-Два аккаунта и приватные серверы Cordial умеет и сам.
+Cordial can run two accounts and join private servers on its own too.
 
-## Требования
+## Requirements
 
 - Linux x86-64, systemd
 - Python 3.11+
 - Qt 6.5+
 - WebKitGTK 6.0
 
-Пишу и тестирую на CachyOS с KDE Plasma (Wayland). На других системах не проверял.
+I build and test it on CachyOS with KDE Plasma (Wayland). Haven't tested other systems.
 
-## Установка
+## Install
 
-Скоро.
+Soon.
 
-## Ограничения
+## Limitations
 
-- Проект экспериментальный.
-- После долгого перерыва первый вход по ссылке занимает 5-6 секунд вместо примерно 2.
-- Интерфейс пока только на русском.
-- APK Roblox в комплекте нет.
+- The project is experimental.
+- After a long break the first join by link takes 5-6 seconds instead of about 2.
+- The UI is Russian only for now.
+- The Roblox APK isn't included.
 
-## Замеры
+## Numbers
 
-Один ПК, 16 ГБ ОЗУ, медиана по 3 запускам подряд.
+One PC, 16 GB RAM, median of 3 launches in a row.
 
 | | |
 |---|---:|
-| Открытие лаунчера | 0,4 с |
-| От «Играть» до меню Roblox | 1,8 с |
-| Roblox в меню | 846 МБ |
-| Roblox свёрнут 2 минуты | 633 МБ |
+| Launcher opens | 0.4 s |
+| From "Play" to Roblox menu | 1.8 s |
+| Roblox in menu | 846 MB |
+| Roblox minimized for 2 minutes | 633 MB |
 
-## Спасибо
+## Thanks
 
-- [Cordial](https://github.com/luohoa97/cordial): игровое ядро, GPL-3.0-or-later
-- TuxBlox: подключение к Discord, GPL-3.0-or-later
-- soblox-rpc, BlankHtmlPage: название и иконка игры, MIT
+- [Cordial](https://github.com/luohoa97/cordial): game core, GPL-3.0-or-later
+- TuxBlox: Discord connection, GPL-3.0-or-later
+- soblox-rpc, BlankHtmlPage: game name and icon, MIT
 
-## Лицензия
+## License
 
 GPL-3.0-or-later.
 
-Проект не связан с Roblox Corporation и не одобрен ею.
+Not affiliated with or endorsed by Roblox Corporation.

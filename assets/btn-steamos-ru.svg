@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="ZORYA, Roblox launcher for Linux">
-<rect x="1" y="1" width="1278" height="318" rx="20" fill="#160E20" stroke="#3A2A4E" stroke-width="2"/>
-<g transform="translate(96 46) scale(0.89)">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="96" viewBox="0 0 360 96">
+<rect x="1" y="1" width="358" height="94" rx="20" fill="#291B38" stroke="#5B3F7A" stroke-width="2"/>
+<g transform="translate(22 20) scale(0.22)">
 <path d="M150.22,55.32 A76,76 0 0 1 200.68,105.78" fill="none" stroke="#A27BDD" stroke-width="6" stroke-linecap="round"/>
 <path d="M200.68,150.22 A76,76 0 0 1 150.22,200.68" fill="none" stroke="#A27BDD" stroke-width="6" stroke-linecap="round"/>
 <path d="M105.78,200.68 A76,76 0 0 1 55.32,150.22" fill="none" stroke="#A27BDD" stroke-width="6" stroke-linecap="round"/>
@@ -14,6 +14,6 @@
 <polygon points="28.0,128.0 107.0,149.0 128.0,128.0" fill="#BE96EA"/>
 <polygon points="28.0,128.0 128.0,128.0 107.0,107.0" fill="#EEDDFC"/>
 </g>
-<text x="360" y="184" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="112" font-weight="800" letter-spacing="10" fill="#F8E7FF">ZORYA</text>
-<text x="364" y="240" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="34" font-weight="500" fill="#DCA7F5">Roblox launcher for Linux (KDE)</text>
+<text x="92" y="46" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="26" font-weight="700" fill="#F8E7FF">SteamOS</text>
+<text x="92" y="74" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="17" font-weight="500" fill="#DCA7F5">Steam Deck · бета</text>
 </svg>

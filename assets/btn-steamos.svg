@@ -15,5 +15,5 @@
 <polygon points="28.0,128.0 128.0,128.0 107.0,107.0" fill="#EEDDFC"/>
 </g>
 <text x="92" y="46" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="26" font-weight="700" fill="#F8E7FF">SteamOS</text>
-<text x="92" y="74" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="17" font-weight="500" fill="#DCA7F5">Steam Deck · бета</text>
+<text x="92" y="74" font-family="Inter, 'Segoe UI', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="17" font-weight="500" fill="#DCA7F5">Steam Deck · beta</text>
 </svg>
