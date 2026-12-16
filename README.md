@@ -5,11 +5,11 @@
 <p align="center">English | <a href="README.ru.md">Русский</a></p>
 
 <p align="center">
-  <a href="https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest"><img src="assets/btn-linux.svg" alt="Linux" width="300"></a>
+  <a href="#install"><img src="assets/btn-linux.svg" alt="Linux" width="300"></a>
   <a href="https://github.com/ARTEMKA-bit-blip/Zorya/tree/steamos"><img src="assets/btn-steamos-en.svg" alt="SteamOS" width="300"></a>
 </p>
 
-ZORYA runs the official Android Roblox client on Linux. No emulator, no container, no VM.
+ZORYA runs the official Android Roblox client on Linux and Steam Deck (SteamOS). No emulator, no container, no VM.
 
 ## Why
 
@@ -82,13 +82,22 @@ I build and test it on CachyOS with KDE Plasma (Wayland). Haven't tested other s
 
 ## Install
 
+### Steam Deck (SteamOS)
+
+The SteamOS build is out as a beta: English interface, gamepad control in the launcher, and the libraries SteamOS lacks are packed inside. Download `ZORYA-2.3.3-steamos-x86_64.zip` from [Releases](https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest).
+
+How to install it, the gamepad buttons and where to get the Roblox APK are on the [Steam Deck page](https://github.com/ARTEMKA-bit-blip/Zorya/tree/steamos).
+
+### Regular Linux
+
 Soon.
 
 ## Limitations
 
 - The project is experimental.
 - After a long break the first join by link takes 5-6 seconds instead of about 2.
-- The UI is Russian only for now.
+- The regular Linux build is Russian only for now. The Steam Deck build is in English.
+- The Steam Deck build hasn't been run on a real Deck yet, and Gaming Mode is untested.
 - The Roblox APK isn't included.
 
 ## Numbers

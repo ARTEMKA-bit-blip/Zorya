@@ -5,11 +5,11 @@
 <p align="center"><a href="README.md">English</a> | Русский</p>
 
 <p align="center">
-  <a href="https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest"><img src="assets/btn-linux.svg" alt="Linux" width="300"></a>
+  <a href="#установка"><img src="assets/btn-linux.svg" alt="Linux" width="300"></a>
   <a href="https://github.com/ARTEMKA-bit-blip/Zorya/blob/steamos/README.ru.md"><img src="assets/btn-steamos-ru.svg" alt="SteamOS" width="300"></a>
 </p>
 
-ZORYA запускает официальный Android-клиент Roblox на Linux. Без эмулятора, контейнера и виртуалки.
+ZORYA запускает официальный Android-клиент Roblox на Linux и Steam Deck (SteamOS). Без эмулятора, контейнера и виртуалки.
 
 ## Зачем
 
@@ -84,13 +84,22 @@ Roblox для Android есть в сборке под x86-64, это тот же
 
 ## Установка
 
+### Steam Deck (SteamOS)
+
+Сборка для SteamOS уже вышла в бете: интерфейс на английском, лаунчером можно управлять с геймпада, а библиотеки, которых нет в SteamOS, лежат внутри. Скачать `ZORYA-2.3.3-steamos-x86_64.zip` можно в [Releases](https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest).
+
+Как поставить, какие кнопки геймпада за что отвечают и где взять APK Roblox, написано на [странице Steam Deck](https://github.com/ARTEMKA-bit-blip/Zorya/blob/steamos/README.ru.md).
+
+### Обычный Linux
+
 Скоро.
 
 ## Ограничения
 
 - Проект экспериментальный.
 - После долгого перерыва первый вход по ссылке занимает 5-6 секунд вместо примерно 2.
-- Интерфейс пока только на русском.
+- Обычная Linux-сборка пока только на русском. Сборка для Steam Deck на английском.
+- Сборку для Steam Deck ещё не запускали на настоящем Deck, игровой режим не проверен.
 - APK Roblox в комплекте нет.
 
 ## Замеры
