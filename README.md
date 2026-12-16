@@ -6,44 +6,73 @@
 
 <p align="center"><a href="https://github.com/ARTEMKA-bit-blip/Zorya">← Regular Linux version</a></p>
 
-ZORYA for Steam Deck and SteamOS 3.9. Same launcher as on Linux, just a separate build: it bundles libadwaita and WebKitGTK, which SteamOS doesn't ship.
+ZORYA runs the official Android Roblox client on Linux. No emulator, no container, no VM. This is the build for Steam Deck and other SteamOS devices: English interface, gamepad control in the launcher, and the libraries SteamOS doesn't have are packed inside.
 
-> **Beta.** Tested on a copy of SteamOS 3.9.8: install, launcher, web window. Not yet tested on a real Steam Deck, with the game running, or in Game Mode. If you try it, tell me in Issues how it went.
+> **Beta.** I haven't run it on a real Steam Deck yet, and Gaming Mode hasn't been tried at all. If you have a Deck and give it a go, please tell me in [Issues](https://github.com/ARTEMKA-bit-blip/Zorya/issues) what worked and what didn't.
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="ZORYA window" width="880">
+  <img src="assets/steamos/01-main.png" alt="ZORYA main window" width="880">
 </p>
 
-The interface is Russian only for now.
+## What you need
 
-## What to download
-
-`ZORYA-<version>-steamos-x86_64.zip` from [Releases](https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest). The regular `linux-x86_64.zip` won't work on SteamOS.
-
-The Roblox APK (x86_64) isn't included, you pick it yourself.
+- SteamOS 3.9
+- A Roblox APK for x86_64. It isn't included, you pick it yourself.
 
 ## Install
 
-1. Switch to Desktop Mode.
-2. Unzip into your home folder.
-3. Open Konsole in that folder and run:
+1. Download `ZORYA-2.3.3-steamos-x86_64.zip` from [Releases](https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest).
+2. Switch to Desktop Mode and unpack the ZIP into your home folder.
+3. Open Konsole in the unpacked folder and run:
 
 ```
 python3 -I local_kit.py launch
 ```
 
-4. Press the install button in the window that opens.
+4. Press **Install**. No password, no `sudo`.
 
-No password, no `sudo`, no disabling the read-only system: everything lives in your home folder.
+ZORYA goes to `~/.local/opt/zorya/2.3.3` and shows up in the app menu. Profiles live in `~/.local/share/zorya/native`. Older versions and your data stay where they are.
 
-## Good to know
+**Log in to Roblox in Desktop Mode first.** The Roblox login window doesn't work in Gaming Mode.
 
-- The build expects the user `deck`, the default on Steam Deck.
-- In Game Mode the game opens through X11, and on X11 Roblox web windows, including login, aren't available. Log in from Desktop Mode.
-- Everything else (profiles, multi-launch, resource modes, monitoring, Discord) is the same as in the [regular version](https://github.com/ARTEMKA-bit-blip/Zorya/blob/main/README.md).
+## Gamepad in the launcher
 
-## License
+| Button | What it does |
+|---|---|
+| Sticks, D-pad | Move between buttons, lists and fields |
+| A | Press, open a list, open the on-screen keyboard on a text field |
+| B | Close the dialog, go back |
+| X | Play the selected profile |
+| Y | Edit the profile, or make a new group on the Multi-launch page |
+| L1 / R1 | Previous / next profile |
+| View | Switch between Profiles and Multi-launch |
+| Menu | Monitoring |
 
-GPL-3.0-or-later. Based on [Cordial](https://github.com/luohoa97/cordial). Bundled libraries come under their own licenses (LGPL-2.1 and others); their texts and source links are in the build under `lib/steamos`.
+The buttons you can use right now are shown at the bottom of the window. If the keyboard doesn't open, press STEAM + X.
+
+<p align="center">
+  <img src="assets/steamos/03-editor.png" alt="Profile settings" width="430">
+  <img src="assets/steamos/05-groups.png" alt="Multi-launch groups" width="430">
+</p>
+
+## Gamepad in the game
+
+Roblox gets the sticks, triggers and buttons of any controller Linux sees as a gamepad. In Desktop Mode Steam makes the Deck's controls act like a mouse and keyboard. To switch to the gamepad layout, hold the Menu button (☰) for a few seconds. Hold it again to switch back.
+
+Button pictures inside a game can show another brand of controller. The buttons themselves still work.
+
+## What else is inside
+
+Same launcher as the regular version: profiles, pinned Roblox versions, multi-launch, resource modes, monitoring and Discord status. More about all of that is on the [main page](https://github.com/ARTEMKA-bit-blip/Zorya).
+
+<p align="center">
+  <img src="assets/steamos/07-monitoring.png" alt="Monitoring" width="880">
+</p>
+
+The screenshots are from the real launcher window at about the size of the Deck's desktop, with test profiles. They weren't taken on a Deck.
+
+## License and sources
+
+GPL-3.0-or-later. Based on [Cordial](https://github.com/luohoa97/cordial) (game core), TuxBlox (Discord connection) and soblox-rpc by BlankHtmlPage (game name and icon, MIT). The full sources of ZORYA and of the Cordial revision it uses are attached to the release. Licenses of the bundled libraries are inside the ZIP in `lib/steamos`.
 
 Not affiliated with or endorsed by Roblox Corporation or Valve.
