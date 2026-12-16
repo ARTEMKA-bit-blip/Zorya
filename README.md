@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner-steamos.svg" alt="ZORYA for SteamOS" width="100%">
+  <img src="assets/banner-steamos-en.svg" alt="ZORYA for SteamOS" width="100%">
 </p>
 
 <p align="center">English | <a href="README.ru.md">Русский</a></p>
