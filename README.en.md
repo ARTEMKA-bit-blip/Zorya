@@ -4,6 +4,11 @@
 
 <p align="center"><a href="README.md">Русский</a> | English</p>
 
+<p align="center">
+  <a href="https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest"><img src="assets/btn-linux.svg" alt="Linux" width="300"></a>
+  <a href="https://github.com/ARTEMKA-bit-blip/Zorya/tree/steamos"><img src="assets/btn-steamos-en.svg" alt="SteamOS" width="300"></a>
+</p>
+
 ZORYA runs the official Android Roblox client on Linux. No emulator, no container, no VM.
 
 ## Why

@@ -4,6 +4,11 @@
 
 <p align="center">Русский | <a href="README.en.md">English</a></p>
 
+<p align="center">
+  <a href="https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest"><img src="assets/btn-linux.svg" alt="Linux" width="300"></a>
+  <a href="https://github.com/ARTEMKA-bit-blip/Zorya/tree/steamos"><img src="assets/btn-steamos.svg" alt="SteamOS" width="300"></a>
+</p>
+
 ZORYA запускает официальный Android-клиент Roblox на Linux. Без эмулятора, контейнера и виртуалки.
 
 ## Зачем
