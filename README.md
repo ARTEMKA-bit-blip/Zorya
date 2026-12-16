@@ -1,94 +1,65 @@
-# ZORYA
+# ZORYA sources
 
-Лаунчер Roblox для Linux (Wayland и X11). Несколько профилей, закреплённые версии APK, мульти-запуск и мониторинг.
+<p align="center">English | <a href="README.ru.md">Русский</a></p>
 
-![ZORYA](docs/screenshots/launcher.png)
+Here's how to get the ZORYA source code and build it yourself. What ZORYA is and how to install a ready build is on the [main page](https://github.com/ARTEMKA-bit-blip/Zorya).
 
-## Что нужно
+<p align="center">
+  <img src="assets/screenshot-steamos.png" alt="ZORYA 2.3.3 for SteamOS" width="880">
+</p>
 
-Процессор x86-64 и:
+## Where to get them
 
-- systemd с пользовательским сеансом. Без него игра не запустится, так что Void, Artix и похожие не подойдут.
-- Python 3.11+ и Qt 6.5+ (Qt Quick, Controls, Dialogs, Shapes, Widgets). На Wayland ещё плагин qtwayland, если в твоём дистрибутиве он идёт отдельным пакетом.
-- glibc 2.39+, GTK 4.12+, libadwaita 1.5+, WebKitGTK 6.0.
-- Рабочий драйвер Vulkan.
+The sources come with each release, next to the app:
 
-APK Roblox (x86_64) в комплект не входит, его выбираешь сам.
+- `ZORYA-2.3.3-source.tar.xz`: all of ZORYA, including the scripts that build the SteamOS ZIP.
+- `cordial-521f327460e8edbd49de2cb755f2b0e58eede1e3-source.tar.xz`: Cordial at the exact revision the game core is built from, with its submodules.
 
-## Установка
+Download them from [Releases](https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest).
 
-### Готовая сборка
+## Build
 
-Скачай ZIP из Releases, распакуй и выполни в папке:
-
-```
-python3 -I local_kit.py launch
-```
-
-Откроется окно, там нажми кнопку установки. Можно и проще: запусти `Установить.desktop` из той же папки.
-
-### SteamOS (Steam Deck)
-
-Нужен SteamOS 3.9 и отдельный `ZORYA-<версия>-steamos-x86_64.zip`. В нём лежат libadwaita и WebKitGTK, которых в SteamOS нет.
-
-Перейди в режим рабочего стола, распакуй ZIP в домашнюю папку, открой там Konsole и выполни ту же команду:
-
-```
-python3 -I local_kit.py launch
-```
-
-Пароль, `sudo` и отключение защиты системы от записи не нужны, всё ставится в домашнюю папку. Сборка рассчитана на пользователя `deck`.
-
-Проверял на копии SteamOS 3.9.8 из пакетов Valve: установка, лаунчер и веб-окно работают. На живом Steam Deck и в игровом режиме пока не пробовал.
-
-### Из исходников
-
-Понадобятся git, clang, Rust 1.89+, pkgconf и пакеты для разработки Qt 6, GTK 4, libadwaita и WebKitGTK 6.0. Дальше:
+You need git, clang, Rust 1.89+, pkgconf and the development packages for Qt 6, GTK 4, libadwaita and WebKitGTK 6.0. Then:
 
 ```
 bash setup.sh
 ```
 
-Скрипт сам скачает исходники Cordial и библиотеки Cargo.
+The script downloads Cordial and the Cargo libraries by itself. You can also run `build-and-install.desktop`.
 
-### Куда ставится
+Handy commands:
 
-Программа: `~/.local/opt/zorya/<версия>`. Ярлык ZORYA появится в меню приложений и на рабочем столе, если у тебя есть такая папка. Профили и APK: `~/.local/share/zorya/native`. Системные пакеты не трогаются, `sudo` не нужен.
+| What | Command |
+|---|---|
+| Check without installing | `bash run.sh --check` |
+| Run from the folder | `bash run.sh` |
+| Run without the intro animation | `bash run.sh --no-intro` |
+| Tests | `python3 -m unittest discover -s tests` |
+| Build the SteamOS ZIP | `python3 -I tools/steamos_kit.py <file.zip>` |
 
-Проверить без установки: `bash run.sh --check`. Запустить прямо из папки: `bash run.sh`. Без стартовой анимации: `bash run.sh --no-intro`.
+There's also a package recipe for Arch in `packaging/aur/PKGBUILD`.
 
-## Где проверено
+## What's where
 
-| Окружение | Лаунчер | Игра |
-|---|---|---|
-| KDE Plasma, Wayland | работает | работает |
-| Hyprland 0.57 | работает | открывается до главного экрана, управление и вход в игру не проверял |
-| X11 (xfwm4) | работает | не проверял |
-| SteamOS 3.9, рабочий стол | работает на копии системы | не проверял |
-| GNOME, Sway, COSMIC, niri, gamescope | не проверял | не проверял |
+- `ui/`: the interface in QML. Colors and fonts in `Theme.qml`, intro animation in `StarIntro.qml`.
+- `src/main.cpp`: the `bin/zorya` shell on Qt. `run.sh` rebuilds it by itself when the file changes.
+- `control.py`: profiles, APK and game sessions.
+- `steamos/`: everything that makes the SteamOS build different: English text, gamepad, version number. It's applied on top of a copy of the files.
+- `bin/remix-client`, `bin/remix-runtime`: the game core, built from Cordial. The revision is in `bin/upstream.sha`, hashes in `bin/runtime.json`.
+- `branding/`: the icon. Source `zorya.svg`, generator `mkicon.py` and PNG in every size.
 
-Игра запускается через Wayland, а если его нет, через X11. На X11 веб-окна Roblox не открываются, вход в аккаунт тоже, поэтому входи в аккаунт из сеанса Wayland.
+## The game core
 
-Если на Wayland окно игры так и не появилось, запусти лаунчер с `ZORYA_X11=1` (нужен Xwayland), тогда игра откроется через X11.
+The core is Cordial at revision 521f327460e8edbd49de2cb755f2b0e58eede1e3. ZORYA's changes to it are made during the build by `tools/window_brand.py` and the `tools/*.rs` files. `build-runtime.sh` swaps the home folder for `/build` and the project folder for `/build/zorya` in the finished files, so no paths from the build computer end up inside.
 
-Что именно видит ZORYA в твоей системе, показывает «Мониторинг» → «Тест запуска».
+## Versions
 
-## Версии
+The version is in `VERSION`, the history in `CHANGELOG.md` (in Russian). Right now there are two builds: regular Linux 2.3.2 in Russian and SteamOS 2.3.3 in English. The SteamOS number is set in `steamos/adapt.py`.
 
-Номер версии лежит в `VERSION`, история изменений в `CHANGELOG.md`. Каждая новая фича добавляет единицу к последней цифре. Каждая версия ставится в свою папку, так что старую можно удалить, когда убедишься, что новая работает.
+## License
 
-## Что где лежит
+GPL-3.0-or-later. If you share a build, share the sources, the build scripts and all your changes with it, and keep Cordial's authorship. License texts are in `LICENSE` and `third_party/`.
 
-- `ui/`: интерфейс на QML. Цвета и шрифты в `Theme.qml`, стартовая анимация в `StarIntro.qml`.
-- `src/main.cpp`: оболочка `bin/zorya` на Qt. `run.sh` пересобирает её сам, если исходник поменялся.
-- `control.py`: профили, APK и запуск сеансов.
-- `bin/remix-client`, `bin/remix-runtime`: игровое ядро, собранное из Cordial. Ревизия записана в `bin/upstream.sha`, хеши в `bin/runtime.json`.
-- `branding/`: иконка. Исходник `zorya.svg`, генератор `mkicon.py` и PNG всех размеров.
+Thanks to [Cordial](https://github.com/luohoa97/cordial) (game core, GPL-3.0-or-later), TuxBlox (Discord connection, GPL-3.0-or-later) and soblox-rpc by BlankHtmlPage (game name and icon, MIT).
 
-## Лицензия
-
-ZORYA сделана на основе [Cordial](https://github.com/luohoa97/cordial) и использует его игровое ядро. Лицензия GPL-3.0-or-later. Если распространяешь программу, прикладывай исходники, скрипты сборки и все изменения, а авторство Cordial сохраняй.
-
-Тексты лицензий лежат в `LICENSE` и `third_party/`. Ядро собирается из Cordial ревизии 521f327460e8edbd49de2cb755f2b0e58eede1e3, а изменения в него вносит `tools/window_brand.py` во время сборки.
-
-ZORYA не связана с Roblox Corporation.
+Not affiliated with or endorsed by Roblox Corporation.
