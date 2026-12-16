@@ -1,115 +1,49 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="ZORYA" width="100%">
+  <img src="assets/banner-steamos.svg" alt="ZORYA for SteamOS" width="100%">
 </p>
 
 <p align="center">English | <a href="README.ru.md">Русский</a></p>
 
-<p align="center">
-  <a href="https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest"><img src="assets/btn-linux.svg" alt="Linux" width="300"></a>
-  <a href="https://github.com/ARTEMKA-bit-blip/Zorya/tree/steamos"><img src="assets/btn-steamos.svg" alt="SteamOS" width="300"></a>
-</p>
+<p align="center"><a href="https://github.com/ARTEMKA-bit-blip/Zorya">← Regular Linux version</a></p>
 
-ZORYA runs the official Android Roblox client on Linux. No emulator, no container, no VM.
+ZORYA for Steam Deck and SteamOS 3.9. Same launcher as on Linux, just a separate build: it bundles libadwaita and WebKitGTK, which SteamOS doesn't ship.
 
-## Why
-
-There's no proper Roblox client for Linux. ZORYA takes the Android version, runs it directly on the system and puts a normal launcher on top. It's mostly built around multiple accounts: profiles, group launch, joining the right server, and keeping memory under control when several windows are open.
-
-It's for people who play Roblox on Linux, mainly on KDE Plasma.
+> **Beta.** Tested on a copy of SteamOS 3.9.8: install, launcher, web window. Not yet tested on a real Steam Deck, with the game running, or in Game Mode. If you try it, tell me in Issues how it went.
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="ZORYA 2.3.0 window" width="880">
+  <img src="assets/screenshot.png" alt="ZORYA window" width="880">
 </p>
 
 The interface is Russian only for now.
 
-## Features
+## What to download
 
-### Profiles
-Every account gets its own profile with its own login, Roblox version and settings. Window size, graphics quality (1 to 10) and resource mode are set per profile. You can archive a profile you don't need. Its data stays and you can bring it back later.
+`ZORYA-<version>-steamos-x86_64.zip` from [Releases](https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest). The regular `linux-x86_64.zip` won't work on SteamOS.
 
-### Multiple accounts
-Launch a group of profiles with one button. Clients start one by one with a 3 second pause. Send the whole group to one server or let each profile keep its own address. If you might run out of memory, the launcher warns you.
-
-### Joining a game
-Roblox menu, Place ID, a game link or a VIP server link. The address is saved in the profile.
-
-### Roblox versions
-The version is pinned to the profile and doesn't update by itself. Official builds get their Roblox signature checked on import. You can pick your own APK too, but its signature isn't checked, so only use one you trust.
-
-### Resources
-- Balance: normal play.
-- Performance: the game gets more CPU and disk priority.
-- Memory saving: for several windows, memory gets freed earlier.
-
-In Balance and Performance the active game stays out of swap as long as there's enough memory. In Balance and Memory saving, inactive windows slowly push unused memory to swap when RAM gets low.
-
-Background FPS: 30 (default), 15, unlimited, or paused rendering (still experimental). In the game window you can go up to 240.
-
-### Monitoring
-FPS, smoothness and stutters, RAM, swap, CPU, VRAM (NVIDIA), history of the last 100 launches.
-
-### Discord
-Shows launch stage, game name and icon, session time. Off by default. If you switch Discord accounts, the status comes back on its own. Your Roblox account, server and links are not sent to Discord.
-
-### Install and data
-No `sudo`. Each version goes into its own folder and the old one stays. You log in inside Roblox itself.
-
-## How it works
-
-Roblox for Android has an x86-64 build, the same CPU type as a regular PC. So the game code runs directly, not through emulation. The Android functions the game needs come from the compatibility layer in [Cordial](https://github.com/luohoa97/cordial). The Roblox engine file on disk isn't modified.
-
-| From Cordial | Made in ZORYA |
-|---|---|
-| Running the Android client on Linux | The launcher and the whole UI |
-| Window, graphics, sound, input | Profiles, groups, launching one by one |
-| Roblox account login | APK version management |
-| APK signature check | Resource modes and background FPS limit |
-| | Monitoring and launch history |
-| | Discord status |
-| | Core changes: FPS menu in the game window, more stable joining by link |
-
-Cordial can run two accounts and join private servers on its own too.
-
-## Requirements
-
-- Linux x86-64, systemd
-- Python 3.11+
-- Qt 6.5+
-- WebKitGTK 6.0
-
-I build and test it on CachyOS with KDE Plasma (Wayland). Haven't tested other systems.
+The Roblox APK (x86_64) isn't included, you pick it yourself.
 
 ## Install
 
-Soon.
+1. Switch to Desktop Mode.
+2. Unzip into your home folder.
+3. Open Konsole in that folder and run:
 
-## Limitations
+```
+python3 -I local_kit.py launch
+```
 
-- The project is experimental.
-- After a long break the first join by link takes 5-6 seconds instead of about 2.
-- The UI is Russian only for now.
-- The Roblox APK isn't included.
+4. Press the install button in the window that opens.
 
-## Numbers
+No password, no `sudo`, no disabling the read-only system: everything lives in your home folder.
 
-One PC, 16 GB RAM, median of 3 launches in a row.
+## Good to know
 
-| | |
-|---|---:|
-| Launcher opens | 0.4 s |
-| From "Play" to Roblox menu | 1.8 s |
-| Roblox in menu | 846 MB |
-| Roblox minimized for 2 minutes | 633 MB |
-
-## Thanks
-
-- [Cordial](https://github.com/luohoa97/cordial): game core, GPL-3.0-or-later
-- TuxBlox: Discord connection, GPL-3.0-or-later
-- soblox-rpc, BlankHtmlPage: game name and icon, MIT
+- The build expects the user `deck`, the default on Steam Deck.
+- In Game Mode the game opens through X11, and on X11 Roblox web windows, including login, aren't available. Log in from Desktop Mode.
+- Everything else (profiles, multi-launch, resource modes, monitoring, Discord) is the same as in the [regular version](https://github.com/ARTEMKA-bit-blip/Zorya/blob/main/README.md).
 
 ## License
 
-GPL-3.0-or-later.
+GPL-3.0-or-later. Based on [Cordial](https://github.com/luohoa97/cordial). Bundled libraries come under their own licenses (LGPL-2.1 and others); their texts and source links are in the build under `lib/steamos`.
 
-Not affiliated with or endorsed by Roblox Corporation.
+Not affiliated with or endorsed by Roblox Corporation or Valve.
