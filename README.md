@@ -17,7 +17,7 @@ ZORYA runs the official Android Roblox client on Linux. No emulator, no containe
 ## What you need
 
 - SteamOS 3.9
-- A Roblox APK for x86_64. It isn't included, you pick it yourself.
+- A Roblox APK for x86_64. It isn't included. [Where to get it](#getting-the-roblox-apk)
 
 ## Install
 
@@ -34,6 +34,17 @@ python3 -I local_kit.py launch
 ZORYA goes to `~/.local/opt/zorya/2.3.3` and shows up in the app menu. Profiles live in `~/.local/share/zorya/native`. Older versions and your data stay where they are.
 
 **Log in to Roblox in Desktop Mode first.** The Roblox login window doesn't work in Gaming Mode.
+
+## Getting the Roblox APK
+
+Roblox doesn't give out the Android APK as a direct download, and the Play Store won't hand it to a PC. Most people take it from [APKMirror](https://www.apkmirror.com/apk/roblox-corporation/roblox/), which keeps the original files signed by Roblox.
+
+1. Open the Roblox page on APKMirror and pick a recent version.
+2. Choose the variant that has **x86_64** in its list of architectures. It's usually marked BUNDLE.
+3. The file you get is an archive. Open it in Ark and pull out `base.apk` and `split_config.x86_64.apk` into the same folder.
+4. In ZORYA press **Manage APK**, then **Choose APK…**, and pick `base.apk`.
+
+ZORYA checks that the APK is signed by Roblox and won't take anything else. Don't use **Custom APK…** for files from the internet: that one skips the check.
 
 ## Gamepad in the launcher
 
