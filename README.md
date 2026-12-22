@@ -84,7 +84,7 @@ I build and test it on CachyOS with KDE Plasma (Wayland). Haven't tested other s
 
 ### Steam Deck (SteamOS)
 
-The SteamOS build is out as a beta: English interface, gamepad control in the launcher, and the libraries SteamOS lacks are packed inside. Download `ZORYA-2.3.3-steamos-x86_64.zip` from [Releases](https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest).
+The SteamOS build is out as a beta: English interface, gamepad control in the launcher, and the libraries SteamOS lacks are packed inside. Download `ZORYA-2.3.4-steamos-x86_64.zip` from [Releases](https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest).
 
 How to install it, the gamepad buttons and where to get the Roblox APK are on the [Steam Deck page](https://github.com/ARTEMKA-bit-blip/Zorya/tree/steamos).
 

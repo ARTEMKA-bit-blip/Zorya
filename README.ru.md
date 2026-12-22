@@ -86,7 +86,7 @@ Roblox для Android есть в сборке под x86-64, это тот же
 
 ### Steam Deck (SteamOS)
 
-Сборка для SteamOS уже вышла в бете: интерфейс на английском, лаунчером можно управлять с геймпада, а библиотеки, которых нет в SteamOS, лежат внутри. Скачать `ZORYA-2.3.3-steamos-x86_64.zip` можно в [Releases](https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest).
+Сборка для SteamOS уже вышла в бете: интерфейс на английском, лаунчером можно управлять с геймпада, а библиотеки, которых нет в SteamOS, лежат внутри. Скачать `ZORYA-2.3.4-steamos-x86_64.zip` можно в [Releases](https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest).
 
 Как поставить, какие кнопки геймпада за что отвечают и где взять APK Roblox, написано на [странице Steam Deck](https://github.com/ARTEMKA-bit-blip/Zorya/blob/steamos/README.ru.md).
 
