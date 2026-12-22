@@ -12,7 +12,7 @@ Here's how to get the ZORYA source code and build it yourself. What ZORYA is and
 
 The sources come with each release, next to the app:
 
-- `ZORYA-2.3.3-source.tar.xz`: all of ZORYA, including the scripts that build the SteamOS ZIP.
+- `ZORYA-2.3.4-source.tar.xz`: all of ZORYA, including the scripts that build the SteamOS ZIP.
 - `cordial-521f327460e8edbd49de2cb755f2b0e58eede1e3-source.tar.xz`: Cordial at the exact revision the game core is built from, with its submodules.
 
 Download them from [Releases](https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest).
@@ -54,7 +54,7 @@ The core is Cordial at revision 521f327460e8edbd49de2cb755f2b0e58eede1e3. ZORYA'
 
 ## Versions
 
-The version is in `VERSION`, the history in `CHANGELOG.md` (in Russian). Right now there are two builds: regular Linux 2.3.2 in Russian and SteamOS 2.3.3 in English. The SteamOS number is set in `steamos/adapt.py`.
+The version is in `VERSION`, the history in `CHANGELOG.md` (in Russian). Right now there are two builds: regular Linux 2.3.2 in Russian and SteamOS 2.3.4 in English. The SteamOS number is set in `steamos/adapt.py`.
 
 ## License
 

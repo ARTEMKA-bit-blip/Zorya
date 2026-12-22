@@ -12,7 +12,7 @@
 
 Исходники лежат в каждом релизе рядом с программой:
 
-- `ZORYA-2.3.3-source.tar.xz`: вся ZORYA, включая скрипты, которые собирают ZIP для SteamOS.
+- `ZORYA-2.3.4-source.tar.xz`: вся ZORYA, включая скрипты, которые собирают ZIP для SteamOS.
 - `cordial-521f327460e8edbd49de2cb755f2b0e58eede1e3-source.tar.xz`: Cordial ровно той ревизии, из которой собрано игровое ядро, вместе с подмодулями.
 
 Скачать можно в [Releases](https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest).
@@ -54,7 +54,7 @@ bash setup.sh
 
 ## Версии
 
-Версия записана в `VERSION`, история изменений в `CHANGELOG.md`. Сейчас сборок две: обычная Linux 2.3.2 на русском и SteamOS 2.3.3 на английском. Номер SteamOS-сборки задан в `steamos/adapt.py`.
+Версия записана в `VERSION`, история изменений в `CHANGELOG.md`. Сейчас сборок две: обычная Linux 2.3.2 на русском и SteamOS 2.3.4 на английском. Номер SteamOS-сборки задан в `steamos/adapt.py`.
 
 ## Лицензия
 
