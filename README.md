@@ -21,7 +21,7 @@ ZORYA runs the official Android Roblox client on Linux. No emulator, no containe
 
 ## Install
 
-1. Download `ZORYA-2.3.3-steamos-x86_64.zip` from [Releases](https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest).
+1. Download `ZORYA-2.3.4-steamos-x86_64.zip` from [Releases](https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest).
 2. Switch to Desktop Mode and unpack the ZIP into your home folder.
 3. Open Konsole in the unpacked folder and run:
 
@@ -31,7 +31,7 @@ python3 -I local_kit.py launch
 
 4. Press **Install**. No password, no `sudo`.
 
-ZORYA goes to `~/.local/opt/zorya/2.3.3` and shows up in the app menu. Profiles live in `~/.local/share/zorya/native`. Older versions and your data stay where they are.
+ZORYA goes to `~/.local/opt/zorya/2.3.4` and shows up in the app menu. Profiles live in `~/.local/share/zorya/native`. Older versions and your data stay where they are.
 
 **Log in to Roblox in Desktop Mode first.** The Roblox login window doesn't work in Gaming Mode.
 

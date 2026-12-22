@@ -21,7 +21,7 @@ ZORYA запускает официальный Android-клиент Roblox на
 
 ## Установка
 
-1. Скачай `ZORYA-2.3.3-steamos-x86_64.zip` из [Releases](https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest).
+1. Скачай `ZORYA-2.3.4-steamos-x86_64.zip` из [Releases](https://github.com/ARTEMKA-bit-blip/Zorya/releases/latest).
 2. Перейди в режим рабочего стола и распакуй ZIP в домашнюю папку.
 3. Открой Konsole в распакованной папке и выполни:
 
@@ -31,7 +31,7 @@ python3 -I local_kit.py launch
 
 4. Нажми **Install**. Пароль и `sudo` не нужны.
 
-ZORYA ставится в `~/.local/opt/zorya/2.3.3` и появляется в меню приложений. Профили лежат в `~/.local/share/zorya/native`. Старые версии и твои данные остаются на месте.
+ZORYA ставится в `~/.local/opt/zorya/2.3.4` и появляется в меню приложений. Профили лежат в `~/.local/share/zorya/native`. Старые версии и твои данные остаются на месте.
 
 **В аккаунт Roblox сначала зайди в режиме рабочего стола.** В игровом режиме окно входа Roblox не работает.
 
